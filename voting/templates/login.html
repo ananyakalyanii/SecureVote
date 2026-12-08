@@ -1,0 +1,241 @@
+{% extends 'public_base.html' %}
+
+{% block content %}
+
+<style>
+
+.login-section{
+    min-height:85vh;
+    display:flex;
+    align-items:center;
+}
+
+.left-panel{
+    background:linear-gradient(135deg,#4C1D95,#7C3AED,#A855F7);
+    color:white;
+    border-radius:30px 0 0 30px;
+    padding:60px;
+    height:100%;
+}
+
+.left-panel h1{
+    font-weight:700;
+}
+
+.left-panel p{
+    color:#E9D5FF;
+    font-size:18px;
+}
+
+.left-panel ul{
+    list-style:none;
+    padding:0;
+    margin-top:35px;
+}
+
+.left-panel li{
+    margin-bottom:18px;
+    font-size:17px;
+}
+
+.login-card{
+    background:white;
+    border-radius:0 30px 30px 0;
+    padding:60px;
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.form-control{
+    height:55px;
+    border-radius:12px;
+    border:1px solid #ddd;
+}
+
+.form-control:focus{
+    border-color:#7C3AED;
+    box-shadow:0 0 10px rgba(124,58,237,.2);
+}
+
+.btn-login{
+    background:linear-gradient(135deg,#6D28D9,#A855F7);
+    border:none;
+    color:white;
+    height:55px;
+    border-radius:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-login:hover{
+    color:white;
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(124,58,237,.25);
+}
+
+.logo-circle{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    margin-bottom:25px;
+}
+
+@media(max-width:991px){
+
+.left-panel{
+    border-radius:30px 30px 0 0;
+    text-align:center;
+}
+
+.login-card{
+    border-radius:0 0 30px 30px;
+}
+
+}
+
+</style>
+
+<div class="container login-section">
+
+<div class="row shadow-lg rounded-5 overflow-hidden w-100">
+
+<div class="col-lg-6 p-0">
+
+<div class="left-panel">
+
+<div class="logo-circle">
+🗳️
+</div>
+
+<h1>Welcome Back</h1>
+
+<p>
+Login to continue your secure voting experience with SecureVote.
+</p>
+
+<ul>
+
+<li>🔒 Secure Authentication</li>
+
+<li>🗳 One Person One Vote</li>
+
+<li>📊 Transparent Election Results</li>
+
+<li>⚡ Fast & Reliable Voting</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 p-0">
+
+<div class="login-card">
+
+<div class="text-center mb-4">
+
+<h2 class="fw-bold">
+Sign In
+</h2>
+
+<p class="text-muted">
+Access your SecureVote account
+</p>
+
+</div>
+
+{% if messages %}
+{% for message in messages %}
+
+<div class="alert alert-success alert-dismissible fade show">
+
+{{ message }}
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="alert">
+</button>
+
+</div>
+
+{% endfor %}
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">
+
+Username
+
+</label>
+
+<input
+type="text"
+name="username"
+class="form-control"
+placeholder="Enter Username"
+required>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label fw-semibold">
+
+Password
+
+</label>
+
+<input
+type="password"
+name="password"
+class="form-control"
+placeholder="Enter Password"
+required>
+
+</div>
+
+<button
+type="submit"
+class="btn btn-login w-100">
+
+Login
+
+</button>
+
+</form>
+
+<hr class="my-4">
+
+<div class="text-center">
+
+Don't have an account?
+
+<a href="{% url 'register' %}"
+class="fw-bold text-decoration-none">
+
+Register Now
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

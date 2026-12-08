@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.page-header{
+    background:linear-gradient(135deg,#6D28D9,#8B5CF6,#A855F7);
+    color:white;
+    border-radius:25px;
+    padding:35px;
+    margin-bottom:35px;
+    box-shadow:0 15px 35px rgba(124,58,237,.20);
+}
+
+.page-header h2{
+    font-weight:700;
+}
+
+.election-card{
+    border:none;
+    border-radius:22px;
+    overflow:hidden;
+    transition:.35s;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    height:100%;
+}
+
+.election-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 35px rgba(124,58,237,.18);
+}
+
+.card-top{
+    background:linear-gradient(135deg,#7C3AED,#A855F7);
+    color:white;
+    padding:20px;
+}
+
+.info-box{
+    background:#F8F5FF;
+    border-radius:15px;
+    padding:12px;
+    margin-bottom:15px;
+}
+
+.status-badge{
+    border-radius:30px;
+    padding:8px 18px;
+    font-size:14px;
+}
+
+.table{
+
+    margin:0;
+
+}
+
+.table thead th{
+
+    color:#4C1D95;
+
+    font-weight:700;
+
+    border:none;
+
+    padding:18px;
+
+}
+
+.table tbody td{
+
+    padding:18px;
+
+    vertical-align:middle;
+
+    border-color:#F1F1F1;
+
+}
+
+.table tbody tr{
+
+    transition:.3s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#FAF7FF;
+
+    transform:scale(1.005);
+
+}
+
+.badge{
+
+    font-weight:600;
+
+}
+
+.table-responsive{
+
+    border-radius:0 0 20px 20px;
+
+}
+
+</style>
+
+<div class="page-header">
+
+<div class="row align-items-center">
+
+<div class="col-lg-8">
+
+<h2>
+
+<i class="bi bi-calendar-event-fill me-2"></i>
+
+Available Elections
+
+</h2>
+
+<p class="mb-0">
+
+View ongoing, upcoming and completed elections.
+
+</p>
+
+</div>
+
+<div class="col-lg-4 text-end">
+
+<i class="bi bi-check2-square"
+style="font-size:70px;opacity:.3;"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row g-4">
+
+{% for election in elections %}
+
+<div class="col-lg-6">
+
+<div class="card election-card">
+
+<div class="card-top">
+
+<h4 class="mb-0">
+
+{{ election.name }}
+
+</h4>
+
+</div>
+
+<div class="card-body p-4">
+
+<div class="info-box">
+
+<h6 class="text-muted">
+
+<i class="bi bi-calendar-plus"></i>
+
+Start Time
+
+</h6>
+
+<strong>
+
+{{ election.start_time }}
+
+</strong>
+
+</div>
+
+<div class="info-box">
+
+<h6 class="text-muted">
+
+<i class="bi bi-calendar-check"></i>
+
+End Time
+
+</h6>
+
+<strong>
+
+{{ election.end_time }}
+
+</strong>
+
+</div>
+
+{% if now < election.start_time %}
+
+<span class="badge bg-warning text-dark status-badge">
+
+Upcoming
+
+</span>
+
+{% elif election.start_time <= now and now <= election.end_time %}
+
+<span class="badge bg-success status-badge">
+
+Active
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger status-badge">
+
+Closed
+
+</span>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="col-12">
+
+<div class="alert alert-info">
+
+No elections available.
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<hr class="my-5">
+
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+    <div class="card-header border-0 py-3"
+         style="background:linear-gradient(135deg,#6D28D9,#8B5CF6);">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <h4 class="text-white mb-0">
+
+                <i class="bi bi-clock-history me-2"></i>
+
+                Results History
+
+            </h4>
+
+            <span class="badge bg-light text-dark px-3 py-2">
+
+                {{ history|length }} Elections
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead style="background:#F3E8FF;">
+
+                <tr>
+
+                    <th class="ps-4">Election</th>
+
+                    <th>Winner</th>
+
+                    <th>Party</th>
+
+                    <th>Ended On</th>
+
+                    <th class="text-center">Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in history %}
+
+                <tr>
+
+                    <td class="ps-4">
+
+                        <div class="fw-bold text-dark">
+
+                            {{ item.election.name }}
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        {% if item.winner %}
+
+                            <span class="fw-semibold">
+
+                                🏆 {{ item.winner.name }}
+
+                            </span>
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if item.winner %}
+
+                        <span class="badge rounded-pill"
+                              style="background:#EDE9FE;color:#6D28D9;">
+
+                            {{ item.winner.party }}
+
+                        </span>
+
+                        {% else %}
+
+                        -
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ item.election.end_time|date:"d M Y, h:i A" }}
+
+                    </td>
+
+                    <td class="text-center">
+
+                        <span class="badge bg-success rounded-pill px-3">
+
+                            Completed
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="5" class="text-center py-5">
+
+                        <i class="bi bi-inbox"
+                           style="font-size:55px;color:#B39DDB;"></i>
+
+                        <h5 class="mt-3">
+
+                            No Results Available
+
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Completed elections will appear here.
+
+                        </p>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

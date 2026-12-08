@@ -1,0 +1,313 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.vote-header {
+    background: linear-gradient(
+        135deg,
+        #4C1D95,
+        #6D28D9,
+        #8B5CF6
+    );
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.vote-header i {
+    font-size: 45px;
+}
+
+.vote-header h2 {
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.info-box {
+    background: #F3E8FF;
+    border: 1px solid #DDD6FE;
+    color: #4C1D95;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.election-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.07);
+    border: 1px solid #EDE9FE;
+}
+
+.election-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #F3E8FF;
+    color: #6D28D9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-right: 18px;
+}
+
+.election-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #34213F;
+    margin-bottom: 8px;
+}
+
+.active-badge {
+    display: inline-block;
+    background: #DCFCE7;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.election-time {
+    color: #777;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.vote-btn {
+    display: inline-block;
+    background: linear-gradient(
+        135deg,
+        #6D28D9,
+        #8B5CF6
+    );
+    color: white;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.vote-btn:hover {
+    color: white;
+    background: #5B21B6;
+}
+
+.empty-election {
+    background: white;
+    border-radius: 20px;
+    padding: 60px 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,.06);
+}
+
+.empty-election i {
+    font-size: 60px;
+    color: #8B5CF6;
+}
+
+</style>
+
+
+<!-- HEADER -->
+
+<div class="vote-header">
+
+    <i class="bi bi-check2-square"></i>
+
+    <h2>
+
+        Cast Your Vote
+
+    </h2>
+
+    <p class="mb-0">
+
+        Select an active election to participate
+
+    </p>
+
+</div>
+
+
+<!-- INFORMATION -->
+
+<div class="info-box">
+
+    <i class="bi bi-shield-check me-2"></i>
+
+    <strong>Secure Voting:</strong>
+
+    Select an active election and click
+    <strong>Vote</strong>.
+
+    You can vote only once in each election.
+
+</div>
+
+
+<!-- TITLE -->
+
+<h3 class="section-title">
+
+    <i class="bi bi-calendar-check me-2"></i>
+
+    Active Elections
+
+</h3>
+
+
+<!-- =====================================================
+     ONLY ACTIVE ELECTIONS ARE RECEIVED FROM VIEW
+     ===================================================== -->
+
+{% if elections %}
+
+    {% for election in elections %}
+
+        <div class="election-card">
+
+            <div class="row align-items-center">
+
+
+                <!-- ELECTION DETAILS -->
+
+                <div class="col-md-8">
+
+                    <div class="d-flex align-items-center">
+
+
+                        <!-- ICON -->
+
+                        <div class="election-icon">
+
+                            <i class="bi bi-ballot-check"></i>
+
+                        </div>
+
+
+                        <!-- DETAILS -->
+
+                        <div>
+
+                            <div class="election-name">
+
+                                {{ election.name }}
+
+                            </div>
+
+
+                            <div class="active-badge">
+
+                                🟢 Active Now
+
+                            </div>
+
+
+                            <div class="election-time">
+
+                                <i class="bi bi-clock me-1"></i>
+
+                                <strong>Started:</strong>
+
+                                {{ election.start_time }}
+
+                            </div>
+
+
+                            <div class="election-time">
+
+                                <i class="bi bi-hourglass-split me-1"></i>
+
+                                <strong>Ends:</strong>
+
+                                {{ election.end_time }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VOTE BUTTON -->
+
+                <div
+                    class="col-md-4 text-md-end text-center mt-3 mt-md-0"
+                >
+
+                    <a
+                        href="{% url 'vote' election.id %}"
+                        class="vote-btn"
+                    >
+
+                        <i class="bi bi-check-circle me-2"></i>
+
+                        Vote
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+
+{% else %}
+
+
+    <!-- NO ACTIVE ELECTION -->
+
+    <div class="empty-election">
+
+        <i class="bi bi-calendar-x"></i>
+
+        <h4 class="mt-3 fw-bold">
+
+            No Active Elections
+
+        </h4>
+
+        <p class="text-muted">
+
+            There are currently no active elections
+            available for voting.
+
+        </p>
+
+        <a
+            href="{% url 'elections' %}"
+            class="btn btn-outline-primary"
+        >
+
+            <i class="bi bi-calendar-event me-2"></i>
+
+            View Elections
+
+        </a>
+
+    </div>
+
+{% endif %}
+
+
+{% endblock %}

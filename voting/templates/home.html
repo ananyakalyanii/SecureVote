@@ -1,0 +1,1072 @@
+{% extends 'public_base.html' %}
+
+{% block content %}
+
+<style>
+
+/* ==============================
+   PAGE
+============================== */
+
+body{
+    background:#F8F7FC;
+    font-family:'Segoe UI',sans-serif;
+}
+
+
+/* ==============================
+   HERO
+============================== */
+
+.hero{
+
+    min-height:88vh;
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    border-radius:0 0 35px 35px;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(18,10,45,.95) 0%,
+            rgba(55,25,105,.82) 45%,
+            rgba(91,33,182,.55) 100%
+        ),
+        url("https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=2000&q=85");
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+
+
+/* Decorative circles */
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+
+    height:450px;
+
+    border-radius:50%;
+
+    background:rgba(168,85,247,.18);
+
+    top:-180px;
+
+    right:-100px;
+
+}
+
+.hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:350px;
+
+    height:350px;
+
+    border-radius:50%;
+
+    background:rgba(124,58,237,.15);
+
+    bottom:-180px;
+
+    left:-100px;
+
+}
+
+
+/* ==============================
+   HERO CONTENT
+============================== */
+
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
+    color:white;
+
+    padding:80px 0;
+
+}
+
+.hero-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:9px 18px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    backdrop-filter:blur(10px);
+
+    font-size:14px;
+
+    margin-bottom:25px;
+
+}
+
+.hero h1{
+
+    font-size:clamp(45px,6vw,78px);
+
+    line-height:1.05;
+
+    font-weight:800;
+
+    letter-spacing:-2px;
+
+}
+
+.hero h1 span{
+
+    background:linear-gradient(
+        90deg,
+        #E9D5FF,
+        #C084FC,
+        #FFFFFF
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+.hero-text{
+
+    max-width:650px;
+
+    font-size:19px;
+
+    line-height:1.7;
+
+    color:#E9D5FF;
+
+    margin-top:25px;
+
+}
+
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.btn-hero{
+
+    padding:14px 30px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn-start{
+
+    background:white;
+
+    color:#5B21B6;
+
+    border:none;
+
+}
+
+.btn-start:hover{
+
+    transform:translateY(-3px);
+
+    background:#F3E8FF;
+
+    color:#4C1D95;
+
+}
+
+.btn-login{
+
+    border:1px solid rgba(255,255,255,.6);
+
+    color:white;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+}
+
+.btn-login:hover{
+
+    background:white;
+
+    color:#5B21B6;
+
+}
+
+
+/* ==============================
+   SECURITY CARD
+============================== */
+
+.security-card{
+
+    position:relative;
+
+    z-index:2;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:28px;
+
+    padding:35px;
+
+    color:white;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+}
+
+.security-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(255,255,255,.15);
+
+    font-size:35px;
+
+    margin-bottom:25px;
+
+}
+
+.security-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:14px 0;
+
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+.security-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.check{
+
+    width:35px;
+
+    height:35px;
+
+    border-radius:50%;
+
+    background:#A855F7;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* ==============================
+   STATS
+============================== */
+
+.stats-section{
+
+    margin-top:-45px;
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+.stat-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:28px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.stat-number{
+
+    color:#6D28D9;
+
+    font-size:32px;
+
+    font-weight:800;
+
+}
+
+
+/* ==============================
+   FEATURES
+============================== */
+
+.section-title{
+
+    color:#26134D;
+
+    font-weight:800;
+
+}
+
+.section-subtitle{
+
+    color:#777;
+
+    max-width:650px;
+
+    margin:auto;
+
+}
+
+.feature-card{
+
+    border:none;
+
+    border-radius:25px;
+
+    padding:35px;
+
+    background:white;
+
+    height:100%;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+
+    transition:.35s;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(109,40,217,.13);
+
+}
+
+.feature-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:20px;
+
+    background:#F3E8FF;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:32px;
+
+    margin-bottom:25px;
+
+}
+
+
+/* ==============================
+   HOW IT WORKS
+============================== */
+
+.step{
+
+    text-align:center;
+
+}
+
+.step-number{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:linear-gradient(
+        135deg,
+        #6D28D9,
+        #A855F7
+    );
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    box-shadow:0 10px 25px rgba(124,58,237,.25);
+
+}
+
+
+/* ==============================
+   CTA
+============================== */
+
+.cta{
+
+    background:linear-gradient(
+        135deg,
+        #3B0764,
+        #6D28D9,
+        #9333EA
+    );
+
+    border-radius:30px;
+
+    padding:70px 30px;
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.cta::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:300px;
+
+    height:300px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    right:-100px;
+
+    top:-120px;
+
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media(max-width:991px){
+
+    .hero{
+
+        min-height:auto;
+
+        border-radius:0 0 25px 25px;
+
+    }
+
+    .hero-content{
+
+        padding:70px 25px;
+
+        text-align:center;
+
+    }
+
+    .hero-text{
+
+        margin-left:auto;
+
+        margin-right:auto;
+
+    }
+
+    .security-card{
+
+        margin-top:45px;
+
+    }
+
+}
+
+</style>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-content">
+
+<div class="row align-items-center">
+
+<!-- LEFT -->
+
+<div class="col-lg-7">
+
+<div class="hero-badge">
+
+🛡️
+
+Secure • Transparent • Reliable
+
+</div>
+
+<h1>
+
+Your Vote.
+
+<br>
+
+<span>Your Voice. Your Future.</span>
+
+</h1>
+
+<p class="hero-text">
+
+SecureVote is a modern digital voting platform designed
+to conduct secure, transparent and reliable elections for
+educational institutions and organizations.
+
+</p>
+
+<div class="mt-4">
+
+<a href="{% url 'register' %}"
+class="btn btn-hero btn-start me-2">
+
+Get Started
+
+<i class="bi bi-arrow-right ms-2"></i>
+
+</a>
+
+<a href="{% url 'login' %}"
+class="btn btn-hero btn-login">
+
+Login
+
+</a>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT SECURITY CARD -->
+
+<div class="col-lg-5">
+
+<div class="security-card">
+
+<div class="security-icon">
+
+🛡️
+
+</div>
+
+<h3 class="fw-bold">
+
+Secure Digital Elections
+
+</h3>
+
+<p class="text-light opacity-75">
+
+Built with security and transparency at its core.
+
+</p>
+
+<div class="security-item">
+
+<div class="check">✓</div>
+
+<span>
+
+Verified User Authentication
+
+</span>
+
+</div>
+
+<div class="security-item">
+
+<div class="check">✓</div>
+
+<span>
+
+One Person • One Vote
+
+</span>
+
+</div>
+
+<div class="security-item">
+
+<div class="check">✓</div>
+
+<span>
+
+Secure Vote Storage
+
+</span>
+
+</div>
+
+<div class="security-item">
+
+<div class="check">✓</div>
+
+<span>
+
+Transparent Results
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<section class="stats-section">
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<div class="stat-number">
+100%
+</div>
+
+<div class="text-muted">
+Secure Voting
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<div class="stat-number">
+1
+</div>
+
+<div class="text-muted">
+Vote Per User
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<div class="stat-number">
+24/7
+</div>
+
+<div class="text-muted">
+Platform Access
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<div class="stat-number">
+100%
+</div>
+
+<div class="text-muted">
+Transparent Process
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section class="py-5 mt-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+
+Why Choose SecureVote?
+
+</h2>
+
+<p class="section-subtitle">
+
+A simple and secure approach to digital elections,
+designed to make voting convenient and trustworthy.
+
+</p>
+
+</div>
+
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+🔐
+
+</div>
+
+<h4 class="fw-bold">
+
+Secure Authentication
+
+</h4>
+
+<p class="text-muted">
+
+Users are authenticated before participating
+in an election, helping prevent unauthorized access.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+🗳️
+
+</div>
+
+<h4 class="fw-bold">
+
+One Person, One Vote
+
+</h4>
+
+<p class="text-muted">
+
+The system prevents duplicate voting and
+maintains fairness throughout the election.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+📊
+
+</div>
+
+<h4 class="fw-bold">
+
+Transparent Results
+
+</h4>
+
+<p class="text-muted">
+
+Votes are automatically counted and election
+results can be displayed clearly after completion.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+
+How SecureVote Works
+
+</h2>
+
+<p class="section-subtitle">
+
+Four simple steps to participate in a digital election.
+
+</p>
+
+</div>
+
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="step">
+
+<div class="step-number">
+1
+</div>
+
+<h5 class="fw-bold mt-3">
+Register
+</h5>
+
+<p class="text-muted">
+Create your SecureVote account.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="step">
+
+<div class="step-number">
+2
+</div>
+
+<h5 class="fw-bold mt-3">
+Login
+</h5>
+
+<p class="text-muted">
+Access your secure voting account.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="step">
+
+<div class="step-number">
+3
+</div>
+
+<h5 class="fw-bold mt-3">
+Cast Your Vote
+</h5>
+
+<p class="text-muted">
+Select your preferred candidate.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="step">
+
+<div class="step-number">
+4
+</div>
+
+<h5 class="fw-bold mt-3">
+View Results
+</h5>
+
+<p class="text-muted">
+View results after the election ends.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="container py-5">
+
+<div class="cta text-center">
+
+<h2 class="display-5 fw-bold">
+
+Ready to Make Your Voice Heard?
+
+</h2>
+
+<p class="lead mt-3">
+
+Join SecureVote and experience secure,
+transparent digital elections.
+
+</p>
+
+<a href="{% url 'register' %}"
+class="btn btn-light btn-lg mt-3 px-5">
+
+Create Your Account
+
+<i class="bi bi-arrow-right ms-2"></i>
+
+</a>
+
+</div>
+
+</section>
+
+
+{% endblock %}

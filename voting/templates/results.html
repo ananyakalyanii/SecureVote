@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+
+<h2 class="text-center mb-4 fw-bold text-primary">
+    Election Results 📊
+</h2>
+
+{% if not election %}
+<div class="alert alert-warning text-center">
+    Results will be available after the election ends.
+</div>
+{% endif %}
+
+<!-- Winner Card -->
+
+{% if winner %}
+<div class="card mb-4 border-0 shadow-lg">
+    <div class="card-body text-center">
+
+        <h3>
+            🏆 Election Winner
+        </h3>
+
+        <h2 class="fw-bold mt-3">
+            {{ winner.name }}
+        </h2>
+
+        <p class="fs-5">
+            <strong>Party:</strong>
+            {{ winner.party }}
+        </p>
+
+        <p class="fs-5">
+            <strong>Total Votes:</strong>
+            {{ winner.total_votes }}
+        </p>
+
+    </div>
+
+</div>
+{% endif %}
+
+<!-- Results Table -->
+
+<div class="card shadow border-0 mt-4">
+
+    <div class="card-header text-white"
+         style="background: linear-gradient(135deg,#7c3aed,#a855f7);">
+
+        <h4 class="mb-0">
+            📋 Candidate Results
+        </h4>
+
+    </div>
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+
+            <thead style="background:#ede9fe;">
+
+                <tr>
+                    <th>Candidate</th>
+                    <th>Party</th>
+                    <th>Total Votes</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for c in results %}
+                <tr>
+
+                    <td class="fw-semibold">
+                        {{ c.name }}
+                    </td>
+
+                    <td>
+                        <span class="badge rounded-pill"
+                              style="background:#a855f7;">
+                            {{ c.party }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge rounded-pill"
+                              style="background:#7c3aed;">
+                            {{ c.total_votes }}
+                        </span>
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Chart -->
+
+<div class="card mt-4 shadow-sm">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">
+            Vote Distribution
+        </h4>
+
+        <canvas id="chart"></canvas>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<script>
+
+new Chart(document.getElementById("chart"), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            {% for c in results %}
+                "{{ c.name }}",
+            {% endfor %}
+        ],
+
+        datasets: [{
+
+            label: "Votes",
+
+            data: [
+                {% for c in results %}
+                    {{ c.total_votes }},
+                {% endfor %}
+            ],
+
+            backgroundColor: [
+                '#7c3aed',
+                '#a855f7',
+                '#c084fc',
+                '#8b5cf6',
+                '#6d28d9'
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+                display: true
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

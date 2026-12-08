@@ -1,0 +1,938 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+/* =====================================================
+   DASHBOARD
+   ===================================================== */
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   WELCOME SECTION
+   ===================================================== */
+
+.welcome-card {
+
+    background: linear-gradient(
+        135deg,
+        #4C1D95,
+        #6D28D9,
+        #8B5CF6
+    );
+
+    color: white;
+
+    padding: 35px;
+
+    border-radius: 24px;
+
+    margin-bottom: 30px;
+
+    box-shadow:
+        0 12px 30px rgba(76, 29, 149, .20);
+}
+
+
+.welcome-card h2 {
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+
+}
+
+
+.welcome-card p {
+
+    margin-bottom: 0;
+
+    opacity: .9;
+
+}
+
+
+.dashboard-icon {
+
+    font-size: 75px;
+
+    opacity: .25;
+
+}
+
+
+/* =====================================================
+   STAT CARDS
+   ===================================================== */
+
+.stat-card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    height: 100%;
+
+    border: 1px solid #EDE9FE;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.06);
+
+    transition: .3s;
+
+}
+
+
+.stat-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px rgba(76,29,149,.12);
+
+}
+
+
+.stat-icon {
+
+    width: 60px;
+
+    height: 60px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: #F3E8FF;
+
+    color: #6D28D9;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 27px;
+
+}
+
+
+.stat-card h3 {
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: #4C1D95;
+
+    margin-bottom: 5px;
+
+}
+
+
+.stat-card p {
+
+    margin: 0;
+
+    color: #777;
+
+}
+
+
+/* =====================================================
+   SECTION TITLE
+   ===================================================== */
+
+.section-title {
+
+    font-weight: 700;
+
+    color: #34213F;
+
+}
+
+
+/* =====================================================
+   ELECTION CARD
+   ===================================================== */
+
+.election-card {
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    height: 100%;
+
+    border: 1px solid #EDE9FE;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.06);
+
+    transition: .3s;
+
+}
+
+
+.election-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(76,29,149,.12);
+
+}
+
+
+.election-icon {
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: #F3E8FF;
+
+    color: #6D28D9;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 27px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.election-card h4 {
+
+    font-weight: 700;
+
+    color: #34213F;
+
+    margin-bottom: 12px;
+
+}
+
+
+.election-time {
+
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* =====================================================
+   QUICK ACTIONS
+   ===================================================== */
+
+.quick-actions {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    border: 1px solid #EDE9FE;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.06);
+
+}
+
+
+.quick-btn {
+
+    padding: 13px;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   ANALYTICS
+   ===================================================== */
+
+.analytics-card {
+
+    background: white;
+
+    border-radius: 20px;
+
+    border: 1px solid #EDE9FE;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.06);
+
+    overflow: hidden;
+
+}
+
+
+.analytics-header {
+
+    background: linear-gradient(
+        135deg,
+        #4C1D95,
+        #6D28D9
+    );
+
+    color: white;
+
+    padding: 18px 25px;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+
+.analytics-body {
+
+    padding: 25px;
+
+}
+
+
+/* =====================================================
+   EMPTY ELECTION
+   ===================================================== */
+
+.empty-election {
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 55px 25px;
+
+    text-align: center;
+
+    border: 1px solid #EDE9FE;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.06);
+
+}
+
+
+.empty-election i {
+
+    font-size: 55px;
+
+    color: #8B5CF6;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media(max-width: 768px) {
+
+    .welcome-card {
+
+        padding: 25px;
+
+        text-align: center;
+
+    }
+
+
+    .dashboard-icon {
+
+        font-size: 50px;
+
+        margin-top: 15px;
+
+    }
+
+}
+
+</style>
+
+
+<div class="dashboard-container">
+
+
+    <!-- =================================================
+         WELCOME
+         ================================================= -->
+
+    <div class="welcome-card">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-9">
+
+                <h2>
+
+                    Welcome,
+                    {{ request.user.username }} 👋
+
+                </h2>
+
+
+                <p>
+
+                    Manage elections, participate in voting,
+                    and monitor election activity from your
+                    dashboard.
+
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-3 text-end">
+
+                <i class="bi bi-bar-chart-line-fill dashboard-icon"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         MESSAGES
+         ================================================= -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div
+                class="alert alert-success alert-dismissible
+                       fade show"
+                role="alert"
+            >
+
+                <i class="bi bi-check-circle me-2"></i>
+
+                {{ message }}
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                >
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- =================================================
+         STATISTICS
+         ================================================= -->
+
+    <div class="row mb-4">
+
+
+        <!-- TOTAL VOTES -->
+
+        <div class="col-md-4 mb-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="bi bi-check2-square"></i>
+
+                </div>
+
+
+                <h3>
+
+                    {{ total_votes }}
+
+                </h3>
+
+
+                <p>
+
+                    Total Votes
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL CANDIDATES -->
+
+        <div class="col-md-4 mb-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="bi bi-people-fill"></i>
+
+                </div>
+
+
+                <h3>
+
+                    {{ total_candidates }}
+
+                </h3>
+
+
+                <p>
+
+                    Total Candidates
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVE ELECTIONS -->
+
+        <div class="col-md-4 mb-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="bi bi-calendar-event"></i>
+
+                </div>
+
+
+                <h3>
+
+                    {{ active_elections|length }}
+
+                </h3>
+
+
+                <p>
+
+                    Active Elections
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         ACTIVE ELECTIONS HEADER
+         ================================================= -->
+
+    <div class="d-flex align-items-center mb-4">
+
+        <h3 class="section-title mb-0">
+
+            <i class="bi bi-broadcast me-2"></i>
+
+            Active Elections
+
+        </h3>
+
+    </div>
+
+
+    <!-- =================================================
+         ACTIVE ELECTIONS
+         ================================================= -->
+
+    {% if active_elections %}
+
+        <div class="row mb-4">
+
+
+            {% for election in active_elections %}
+
+                <div class="col-lg-6 mb-4">
+
+                    <div class="election-card">
+
+
+                        <!-- ICON -->
+
+                        <div class="election-icon">
+
+                            <i class="bi bi-check2-square"></i>
+
+                        </div>
+
+
+                        <!-- NAME -->
+
+                        <h4>
+
+                            {{ election.name }}
+
+                        </h4>
+
+
+                        <!-- STATUS -->
+
+                        <div class="mb-3">
+
+                            <span class="badge bg-success">
+
+                                🟢 Active Now
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- START -->
+
+                        <div class="election-time">
+
+                            <i class="bi bi-clock me-2"></i>
+
+                            <strong>Started:</strong>
+
+                            {{ election.start_time }}
+
+                        </div>
+
+
+                        <!-- END -->
+
+                        <div class="election-time">
+
+                            <i class="bi bi-hourglass-split me-2"></i>
+
+                            <strong>Ends:</strong>
+
+                            {{ election.end_time }}
+
+                        </div>
+
+
+                        <!--
+                        NO VOTE BUTTON HERE
+
+                        Voting is available from:
+
+                        Sidebar → Vote
+                        -->
+
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- =================================================
+             NO ACTIVE ELECTION
+             ================================================= -->
+
+        <div class="empty-election mb-4">
+
+            <i class="bi bi-calendar-x"></i>
+
+
+            <h4 class="mt-3 fw-bold">
+
+                No Active Elections
+
+            </h4>
+
+
+            <p class="text-muted">
+
+                There are currently no elections
+                available for voting.
+
+            </p>
+
+
+            <a
+                href="{% url 'elections' %}"
+                class="btn btn-outline-primary"
+            >
+
+                <i class="bi bi-calendar-event me-2"></i>
+
+                View Elections
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         QUICK ACTIONS
+         ================================================= -->
+
+    <div class="quick-actions mb-4">
+
+
+        <h4 class="section-title mb-4">
+
+            <i class="bi bi-lightning-charge-fill me-2"></i>
+
+            Quick Actions
+
+        </h4>
+
+
+        <div class="row">
+
+
+            <!-- CHOOSE ELECTION -->
+
+            <div class="col-md-4 mb-3">
+
+                <a
+                    href="{% url 'elections' %}"
+                    class="btn btn-primary quick-btn w-100"
+                >
+
+                    <i class="bi bi-calendar-check me-2"></i>
+
+                    Choose Election
+
+                </a>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div class="col-md-4 mb-3">
+
+                <a
+                    href="{% url 'results' %}"
+                    class="btn btn-outline-primary quick-btn w-100"
+                >
+
+                    <i class="bi bi-bar-chart-line me-2"></i>
+
+                    View Results
+
+                </a>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <div class="col-md-4 mb-3">
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="btn btn-outline-danger quick-btn w-100"
+                >
+
+                    <i class="bi bi-box-arrow-right me-2"></i>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         VOTING ANALYTICS
+         ================================================= -->
+
+    <div class="analytics-card">
+
+
+        <div class="analytics-header">
+
+            <i class="bi bi-bar-chart-fill me-2"></i>
+
+            Voting Analytics
+
+        </div>
+
+
+        <div class="analytics-body">
+
+
+            {% if labels %}
+
+                <canvas
+                    id="voteChart"
+                    height="110"
+                >
+                </canvas>
+
+
+            {% else %}
+
+                <div
+                    class="text-center text-muted py-5"
+                >
+
+                    <i
+                        class="bi bi-bar-chart"
+                        style="font-size:50px;"
+                    >
+                    </i>
+
+
+                    <p class="mt-3 mb-0">
+
+                        No voting data available yet.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     CHART
+     ===================================================== -->
+
+{% if labels %}
+
+<script>
+
+    const labels =
+        {{ labels|safe }};
+
+    const data =
+        {{ data|safe }};
+
+
+    const ctx =
+        document
+        .getElementById('voteChart')
+        .getContext('2d');
+
+
+    new Chart(ctx, {
+
+        type: 'bar',
+
+        data: {
+
+            labels: labels,
+
+            datasets: [
+
+                {
+
+                    label: 'Votes',
+
+                    data: data,
+
+                    borderWidth: 1
+
+                }
+
+            ]
+
+        },
+
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+
+                        precision: 0
+
+                    }
+
+                }
+
+            },
+
+
+            plugins: {
+
+                legend: {
+
+                    display: true
+
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+{% endif %}
+
+
+{% endblock %}

@@ -1,0 +1,292 @@
+{% extends 'public_base.html' %}
+
+{% block content %}
+
+<style>
+
+.register-section{
+    min-height:85vh;
+    display:flex;
+    align-items:center;
+}
+
+.left-panel{
+    background:linear-gradient(135deg,#4C1D95,#7C3AED,#A855F7);
+    color:white;
+    border-radius:30px 0 0 30px;
+    padding:60px;
+    height:100%;
+}
+
+.left-panel h1{
+    font-weight:700;
+}
+
+.left-panel p{
+    color:#E9D5FF;
+    font-size:18px;
+}
+
+.left-panel ul{
+    list-style:none;
+    padding:0;
+    margin-top:35px;
+}
+
+.left-panel li{
+    margin-bottom:18px;
+    font-size:17px;
+}
+
+.register-card{
+    background:white;
+    border-radius:0 30px 30px 0;
+    padding:50px;
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.form-control,
+input{
+    width:100%;
+    height:55px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    padding:12px;
+    margin-bottom:15px;
+}
+
+.form-control:focus,
+input:focus{
+    border-color:#7C3AED;
+    box-shadow:0 0 10px rgba(124,58,237,.2);
+    outline:none;
+}
+
+.btn-register{
+    background:linear-gradient(135deg,#6D28D9,#A855F7);
+    border:none;
+    color:white;
+    height:55px;
+    border-radius:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-register:hover{
+    color:white;
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(124,58,237,.25);
+}
+
+.logo-circle{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    margin-bottom:25px;
+}
+
+label{
+    font-weight:600;
+}
+
+@media(max-width:991px){
+
+.left-panel{
+    border-radius:30px 30px 0 0;
+    text-align:center;
+}
+
+.register-card{
+    border-radius:0 0 30px 30px;
+}
+
+}
+
+</style>
+
+<div class="container register-section">
+
+<div class="row shadow-lg rounded-5 overflow-hidden w-100">
+
+<div class="col-lg-6 p-0">
+
+<div class="left-panel">
+
+<div class="logo-circle">
+🗳️
+</div>
+
+<h1>Create Account</h1>
+
+<p>
+Join SecureVote and participate in secure, transparent digital elections.
+</p>
+
+<ul>
+
+<li>✔ Secure Registration</li>
+
+<li>✔ Email Verification</li>
+
+<li>✔ One Vote Per User</li>
+
+<li>✔ Transparent Election Process</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 p-0">
+
+<div class="register-card">
+
+<div class="text-center mb-4">
+
+<h2 class="fw-bold">
+
+Create Your Account
+
+</h2>
+
+<p class="text-muted">
+
+Register to participate in SecureVote elections.
+
+</p>
+
+</div>
+
+{% if form.errors %}
+
+<div class="alert alert-danger">
+
+Please correct the highlighted errors.
+
+</div>
+
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label>
+
+Username
+
+<span
+data-bs-toggle="tooltip"
+title="150 characters or fewer. Letters, digits and @/./+/-/_ only."
+style="cursor:pointer;color:#7C3AED;">
+
+ℹ️
+
+</span>
+
+</label>
+
+{{ form.username }}
+
+</div>
+
+<div class="mb-3">
+
+<label>Email</label>
+
+{{ form.email }}
+
+</div>
+
+<div class="mb-3">
+
+<label>
+
+Password
+
+<span
+data-bs-toggle="tooltip"
+title="Minimum 8 characters with a strong password."
+style="cursor:pointer;color:#7C3AED;">
+
+ℹ️
+
+</span>
+
+</label>
+
+{{ form.password1 }}
+
+</div>
+
+<div class="mb-4">
+
+<label>
+
+Confirm Password
+
+</label>
+
+{{ form.password2 }}
+
+</div>
+
+<button
+type="submit"
+class="btn btn-register w-100">
+
+Create Account
+
+</button>
+
+</form>
+
+<hr class="my-4">
+
+<div class="text-center">
+
+Already have an account?
+
+<a href="{% url 'login' %}"
+class="fw-bold text-decoration-none">
+
+Login
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+var tooltipTriggerList =
+[].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+
+tooltipTriggerList.map(function (tooltipTriggerEl) {
+
+return new bootstrap.Tooltip(tooltipTriggerEl);
+
+});
+
+});
+
+</script>
+
+{% endblock %}

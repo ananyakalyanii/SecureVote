@@ -1,0 +1,765 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+    /* =========================================
+       VOTE PAGE
+       ========================================= */
+
+    .vote-page {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+
+    /* =========================================
+       HEADER
+       ========================================= */
+
+    .vote-header {
+
+        background: linear-gradient(
+            135deg,
+            #4C1D95,
+            #6D28D9,
+            #8B5CF6
+        );
+
+        color: white;
+
+        padding: 40px 30px;
+
+        border-radius: 22px;
+
+        text-align: center;
+
+        margin-bottom: 25px;
+
+        box-shadow:
+            0 10px 30px rgba(76,29,149,.20);
+
+    }
+
+
+    .vote-header i {
+
+        font-size: 50px;
+
+    }
+
+
+    .vote-header h2 {
+
+        margin-top: 10px;
+
+        font-weight: 700;
+
+    }
+
+
+    .vote-header p {
+
+        margin: 0;
+
+        opacity: .9;
+
+    }
+
+
+    /* =========================================
+       INFO BOX
+       ========================================= */
+
+    .info-box {
+
+        background: #F3E8FF;
+
+        border: 1px solid #E9D5FF;
+
+        color: #4C1D95;
+
+        padding: 18px 20px;
+
+        border-radius: 15px;
+
+        margin-bottom: 30px;
+
+    }
+
+
+    /* =========================================
+       CANDIDATE CARD
+       ========================================= */
+
+    .candidate-card {
+
+        background: white;
+
+        border: 1px solid #EDE9FE;
+
+        border-radius: 20px;
+
+        padding: 22px;
+
+        margin-bottom: 18px;
+
+        box-shadow:
+            0 7px 20px rgba(0,0,0,.06);
+
+        transition: .3s;
+
+    }
+
+
+    .candidate-card:hover {
+
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 12px 28px rgba(76,29,149,.12);
+
+    }
+
+
+    .candidate-icon {
+
+        width: 55px;
+
+        height: 55px;
+
+        border-radius: 50%;
+
+        background: #F3E8FF;
+
+        color: #6D28D9;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 25px;
+
+        margin-right: 15px;
+
+    }
+
+
+    .candidate-name {
+
+        font-size: 19px;
+
+        font-weight: 700;
+
+        color: #34213F;
+
+    }
+
+
+    .candidate-party {
+
+        color: #777;
+
+        margin-top: 4px;
+
+        font-size: 14px;
+
+    }
+
+
+    /* =========================================
+       VOTE BUTTON
+       ========================================= */
+
+    .vote-btn {
+
+        background: linear-gradient(
+            135deg,
+            #6D28D9,
+            #8B5CF6
+        );
+
+        color: white;
+
+        border: none;
+
+        padding: 11px 28px;
+
+        border-radius: 10px;
+
+        font-weight: 600;
+
+        transition: .3s;
+
+    }
+
+
+    .vote-btn:hover {
+
+        color: white;
+
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 7px 18px rgba(109,40,217,.30);
+
+    }
+
+
+    /* =========================================
+       CONFIRMATION MODAL
+       ========================================= */
+
+    .confirm-modal .modal-content {
+
+        border: none;
+
+        border-radius: 24px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 20px 60px rgba(0,0,0,.20);
+
+    }
+
+
+    .confirm-modal .modal-header {
+
+        background: linear-gradient(
+            135deg,
+            #4C1D95,
+            #6D28D9,
+            #8B5CF6
+        );
+
+        color: white;
+
+        border: none;
+
+        padding: 25px;
+
+        text-align: center;
+
+        display: block;
+
+    }
+
+
+    .confirm-icon {
+
+        width: 70px;
+
+        height: 70px;
+
+        margin: 0 auto 12px;
+
+        border-radius: 50%;
+
+        background: rgba(255,255,255,.18);
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 32px;
+
+    }
+
+
+    .confirm-modal .modal-title {
+
+        font-weight: 700;
+
+        font-size: 22px;
+
+    }
+
+
+    .confirm-modal .modal-body {
+
+        padding: 30px;
+
+        text-align: center;
+
+    }
+
+
+    .confirm-text {
+
+        color: #555;
+
+        margin-bottom: 20px;
+
+    }
+
+
+    .selected-candidate {
+
+        background: #F3E8FF;
+
+        border: 1px solid #DDD6FE;
+
+        border-radius: 15px;
+
+        padding: 15px;
+
+        color: #4C1D95;
+
+        font-size: 18px;
+
+        font-weight: 700;
+
+    }
+
+
+    .warning-text {
+
+        font-size: 13px;
+
+        color: #777;
+
+        margin-top: 15px;
+
+    }
+
+
+    .confirm-modal .modal-footer {
+
+        border: none;
+
+        padding: 0 30px 30px;
+
+        display: flex;
+
+        gap: 10px;
+
+    }
+
+
+    .cancel-btn {
+
+        flex: 1;
+
+        border: 1px solid #DDD6FE;
+
+        background: white;
+
+        color: #6D28D9;
+
+        padding: 12px;
+
+        border-radius: 10px;
+
+        font-weight: 600;
+
+    }
+
+
+    .cancel-btn:hover {
+
+        background: #F5F3FF;
+
+    }
+
+
+    .confirm-vote-btn {
+
+        flex: 1;
+
+        border: none;
+
+        background: linear-gradient(
+            135deg,
+            #6D28D9,
+            #8B5CF6
+        );
+
+        color: white;
+
+        padding: 12px;
+
+        border-radius: 10px;
+
+        font-weight: 600;
+
+    }
+
+
+    .confirm-vote-btn:hover {
+
+        color: white;
+
+        background: linear-gradient(
+            135deg,
+            #4C1D95,
+            #6D28D9
+        );
+
+    }
+
+
+    /* =========================================
+       BACK LINK
+       ========================================= */
+
+    .back-link {
+
+        color: #6D28D9;
+
+        text-decoration: none;
+
+        font-weight: 600;
+
+    }
+
+
+    .back-link:hover {
+
+        color: #4C1D95;
+
+    }
+
+</style>
+
+
+<div class="vote-page">
+
+
+    <!-- =========================================
+         HEADER
+         ========================================= -->
+
+    <div class="vote-header">
+
+        <i class="bi bi-check2-square d-block"></i>
+
+        <h2>
+
+            Cast Your Vote
+
+        </h2>
+
+        <p>
+
+            {{ election.name }}
+
+        </p>
+
+    </div>
+
+
+    <!-- =========================================
+         INFORMATION
+         ========================================= -->
+
+    <div class="info-box">
+
+        <i class="bi bi-shield-check me-2"></i>
+
+        <strong>Secure Voting:</strong>
+
+        Select your preferred candidate and click
+        <strong>Vote</strong>.
+
+        You can vote only once in this election.
+
+    </div>
+
+
+    <!-- =========================================
+         CANDIDATES
+         ========================================= -->
+
+    <h4 class="fw-bold mb-4">
+
+        <i class="bi bi-people me-2"></i>
+
+        Candidates
+
+    </h4>
+
+
+    {% for candidate in candidates %}
+
+        <div class="candidate-card">
+
+            <div class="row align-items-center">
+
+
+                <!-- CANDIDATE INFORMATION -->
+
+                <div class="col-md-8">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="candidate-icon">
+
+                            <i class="bi bi-person-fill"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="candidate-name">
+
+                                {{ candidate.name }}
+
+                            </div>
+
+
+                            <div class="candidate-party">
+
+                                <i class="bi bi-people me-1"></i>
+
+                                {{ candidate.party }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VOTE BUTTON -->
+
+                <div
+                    class="col-md-4 text-md-end
+                           text-center mt-3 mt-md-0"
+                >
+
+                    <button
+                        type="button"
+                        class="btn vote-btn"
+                        data-bs-toggle="modal"
+                        data-bs-target="#confirmVoteModal"
+                        data-candidate="{{ candidate.name }}"
+                        data-candidate-id="{{ candidate.id }}"
+                    >
+
+                        <i class="bi bi-check-circle me-2"></i>
+
+                        Vote
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    {% empty %}
+
+        <div class="alert alert-warning text-center">
+
+            <i class="bi bi-exclamation-triangle me-2"></i>
+
+            No candidates are available for this election.
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- =========================================
+         BACK
+         ========================================= -->
+
+    <div class="text-center mt-4">
+
+        <a
+            href="{% url 'vote_elections' %}"
+            class="back-link"
+        >
+
+            <i class="bi bi-arrow-left me-1"></i>
+
+            Back to Elections
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     CONFIRMATION MODAL
+     ========================================= -->
+
+<div
+    class="modal fade confirm-modal"
+    id="confirmVoteModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+
+            <!-- HEADER -->
+
+            <div class="modal-header">
+
+                <div class="confirm-icon">
+
+                    <i class="bi bi-shield-check"></i>
+
+                </div>
+
+
+                <div class="modal-title">
+
+                    Confirm Your Vote
+
+                </div>
+
+            </div>
+
+
+            <!-- BODY -->
+
+            <div class="modal-body">
+
+                <p class="confirm-text">
+
+                    You are about to vote for:
+
+                </p>
+
+
+                <div
+                    class="selected-candidate"
+                    id="selectedCandidate"
+                >
+
+                    Candidate
+
+                </div>
+
+
+                <p class="warning-text">
+
+                    <i class="bi bi-info-circle me-1"></i>
+
+                    Your vote cannot be changed after submission.
+
+                </p>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    data-bs-dismiss="modal"
+                >
+
+                    <i class="bi bi-x-circle me-1"></i>
+
+                    Cancel
+
+                </button>
+
+
+                <form
+                    method="POST"
+                    id="confirmVoteForm"
+                    style="flex:1;"
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="candidate"
+                        id="selectedCandidateId"
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="confirm-vote-btn w-100"
+                    >
+
+                        <i class="bi bi-check-circle me-1"></i>
+
+                        Confirm Vote
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     MODAL JAVASCRIPT
+     ========================================= -->
+
+<script>
+
+    const confirmVoteModal =
+        document.getElementById('confirmVoteModal');
+
+
+    confirmVoteModal.addEventListener(
+        'show.bs.modal',
+        function (event) {
+
+            const button =
+                event.relatedTarget;
+
+
+            const candidateName =
+                button.getAttribute(
+                    'data-candidate'
+                );
+
+
+            const candidateId =
+                button.getAttribute(
+                    'data-candidate-id'
+                );
+
+
+            document.getElementById(
+                'selectedCandidate'
+            ).textContent =
+                candidateName;
+
+
+            document.getElementById(
+                'selectedCandidateId'
+            ).value =
+                candidateId;
+
+        }
+    );
+
+</script>
+
+
+{% endblock %}
